@@ -1,0 +1,22 @@
+<RunSettings>
+    <DataCollectionRunSettings>
+        <DataCollectors>
+            <DataCollector friendlyName="XPlat Code Coverage">
+                <Configuration>
+
+                    <!-- Coverage 報告格式 -->
+                    <Format>cobertura</Format>
+
+                    <!-- 只測量正式專案 -->
+                    <Include>[RazorCommerceLab]*</Include>
+
+                    <!-- 排除測試專案本身 -->
+                    <IncludeTestAssembly>false</IncludeTestAssembly>
+
+                    <ExcludeByFile>**/obj/**/*.cs,**/Migrations/*.Designer.cs,**/Migrations/*ModelSnapshot.cs</ExcludeByFile>
+
+                </Configuration>
+            </DataCollector>
+        </DataCollectors>
+    </DataCollectionRunSettings>
+</RunSettings>
