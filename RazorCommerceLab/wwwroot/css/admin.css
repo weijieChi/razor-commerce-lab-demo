@@ -297,46 +297,6 @@
     Card
     Card
 */
-.admin-dashboard-grid {
-    display: grid;
-
-    grid-template-columns: 1fr;
-
-    gap: 16px;
-}
-
-.admin-dashboard-card {
-    padding: 20px;
-
-    background: var(--color-surface);
-
-    border: 1px solid var(--color-border);
-    border-radius: var(--radius-lg);
-}
-
-.admin-dashboard-card__label {
-    display: block;
-
-    margin-bottom: 8px;
-
-    color: var(--color-muted);
-
-    font-size: 0.875rem;
-}
-
-.admin-dashboard-card__value {
-    display: block;
-
-    margin-bottom: 8px;
-
-    font-size: 1.6rem;
-}
-
-.admin-dashboard-card p {
-    margin: 0;
-
-    color: var(--color-muted);
-}
 
 /* ==========================================
    Admin Page Header Actions
@@ -896,12 +856,6 @@
 
        三張 Card 並排。
        ------------------------------------------ */
-
-    .admin-dashboard-grid {
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-
-        gap: 20px;
-    }
 
     /* ------------------------------------------
    Product Management

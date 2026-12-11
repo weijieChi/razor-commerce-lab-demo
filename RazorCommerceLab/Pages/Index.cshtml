@@ -21,58 +21,32 @@
 
 <section class="hero">
 
-    <p class="hero__eyebrow">
-        ASP.NET Core Portfolio Project
-    </p>
-
     <h1 class="hero__title">
         RazorCommerceLab
     </h1>
 
     <p class="hero__description">
-        基於 ASP.NET Core 建立的電子商務展示專案，
-        該專案採用無狀態展示，所有的資料修改會再 instance 重啟後消失，
-        包含商品搜尋、商品分類、分頁、購物車、
-        後台商品管理與 REST API。
+        使用 ASP.NET Core Razor Pages、Minimal API、
+        EF Core 與 SQLite 建立的電子商務展示專案。
     </p>
 
-
-    @* 使用的主要技術 *@
-
-    <div class="hero__tech-stack">
-
-        <span>.NET 10</span>
-        <span>Razor Pages</span>
-        <span>Minimal API</span>
-        <span>EF Core</span>
-        <span>SQLite</span>
-        <span>xUnit</span>
-        <span>Docker</span>
-
-    </div>
-
-
-    @* 主要功能入口 *@
+    <p class="hero__description">
+        提供商品搜尋、分類、分頁、購物車及後台商品管理功能。
+    </p>
 
     <div class="hero__actions">
 
         <a class="btn btn-primary" asp-page="/Products/Index">
-
-            瀏覽商品
-
+            瀏覽所有商品
         </a>
 
-        <a class="btn btn-secondary" asp-page="/Admin/Index">
-
-            管理後台
-
+        <a class="btn btn-secondary" asp-page="/Admin/Products/Index">
+            商品管理
         </a>
 
-        <a class="btn btn-secondary" href="https://github.com/weijieChi/razor-commerce-lab-02" target="_blank"
+        <a class="btn btn-secondary" href="https://github.com/weijieChi/razor-commerce-lab-demo" target="_blank"
            rel="noopener noreferrer">
-
             GitHub
-
         </a>
 
     </div>
@@ -110,6 +84,33 @@
 
     </aside>
 }
+
+@* ==========================================
+   Demo Environment
+   ========================================== *@
+
+<aside class="demo-notice">
+
+    <h2>
+        展示環境說明
+    </h2>
+
+    <p>
+        本網站為電子商務功能展示專案，
+        歡迎自由操作商品新增、修改、刪除及購物車功能。
+    </p>
+
+    <p>
+        資料庫採用非持久化儲存，
+        所有資料變更僅暫時保存在目前的容器中。
+        容器重新建立後，將恢復初始商品資料。
+    </p>
+
+    <p>
+        請勿輸入真實個人資料或敏感資訊。
+    </p>
+
+</aside>
 
 
 @* ==========================================

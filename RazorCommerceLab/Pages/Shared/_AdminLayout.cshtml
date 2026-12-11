@@ -59,7 +59,7 @@
 
             <div class="admin-sidebar__brand">
 
-                <a asp-page="/Admin/Index">
+                <a asp-page="/Admin/Products/Index">
                     RazorCommerceLab
                 </a>
 
@@ -70,27 +70,12 @@
             </div>
 
 
-            @*
-                Sidebar Navigation。
+            @* 後台功能導覽。 *@
 
-                Step 9 目前只有 Dashboard 真正存在。
-
-                Product 管理頁會在後續 Step 建立，
-                所以先放文字提示，
-                避免現在點進去直接 404。
-            *@
-            <nav class="admin-nav"
-                 aria-label="後台導覽">
+            <nav class="admin-nav" aria-label="後台導覽">
 
                 <ul>
 
-                    <li>
-
-                        <a asp-page="/Admin/Index">
-                            Dashboard
-                        </a>
-
-                    </li>
                     <li>
                         <a asp-page="/Admin/Products/Index">
                             商品管理
