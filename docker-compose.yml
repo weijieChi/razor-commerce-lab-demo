@@ -28,21 +28,30 @@ services:
     # container:8080
     ports:
       - "5033:8080"
-
     # ========================================
     # Environment
     # ========================================
 
     environment:
-      # 使用 Production 環境。
+      # 使用 Production 執行環境。
+      #
+      # ASP.NET Core 會自動載入：
+      # appsettings.json
+      # appsettings.Production.json
       ASPNETCORE_ENVIRONMENT: "Production"
 
-      # Kestrel 監聽所有 network interface。
-      ASPNETCORE_URLS: "http://+:8080"
+      # 指定 Container 的 HTTP Port。
+      #
+      # 避免同時使用 ASPNETCORE_URLS，
+      # 造成 Port 設定覆蓋警告。
+      ASPNETCORE_HTTP_PORTS: "8080"
 
-      # 使用 Docker Image 內已經初始化的展示資料庫。
+      # 使用 Docker Image 內預先初始化的 SQLite。
+      #
+      # Container 被移除後，
+      # 資料庫會恢復為 Image 內的初始版本。
       ConnectionStrings__DefaultConnection: "Data Source=/app/Data/razor-commerce.demo.db"
 
-      # 展示資料庫已經完成 Migration。
-      # Container 啟動時不需要再次執行。
+      # 展示資料庫已完成 Migration。
+      # 啟動時不需要再次套用 Migration。
       Database__AutoMigrate: "false"
