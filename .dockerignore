@@ -97,9 +97,13 @@ test-result*.txt
 # Local SQLite database
 # ==========================================
 
-# 不將本機資料庫複製進 Docker Image。
-# Container 使用 /app/Data/razor-commerce.db，
-# 並透過 Docker named volume 保存資料。
+# 不將本機開發資料庫複製進 Docker Image。
+# 只允許預先初始化的展示資料庫進入 Build Context。
+#
+# Cloud Run Container 使用：
+# /app/Data/razor-commerce.demo.db
+#
+# Container 終止後，執行期間的資料變更不會保留。
 
 **/*.db
 **/*.db-shm
@@ -116,6 +120,8 @@ test-result*.txt
 **/*.sqlite3-wal
 **/*.sqlite3-journal
 
+# 允許展示用 SQLite 資料庫。
+!RazorCommerceLab/Data/razor-commerce.demo.db
 
 # ==========================================
 # Logs / temporary files

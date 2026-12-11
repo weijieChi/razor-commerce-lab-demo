@@ -124,6 +124,9 @@ secrets.json
 *.sqlite3-wal
 *.sqlite3-journal
 
+# 允許提交預先完成 Migration 與 Seeding 的展示資料庫。
+!/RazorCommerceLab/Data/razor-commerce.demo.db
+
 
 # ==========================================
 # Docker local override

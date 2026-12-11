@@ -11,14 +11,11 @@ services:
 
       dockerfile: Dockerfile
 
-
     # Build 完成後的 local image 名稱。
     image: razor-commerce-lab:local
 
-
     # Container 名稱。
     container_name: razor-commerce-lab
-
 
     # ========================================
     # Port
@@ -32,7 +29,6 @@ services:
     ports:
       - "5033:8080"
 
-
     # ========================================
     # Environment
     # ========================================
@@ -41,48 +37,12 @@ services:
       # 使用 Production 環境。
       ASPNETCORE_ENVIRONMENT: "Production"
 
-
-      # 明確讓 Kestrel 在 container
-      # 的所有 network interface
-      # 監聽 HTTP 8080。
+      # Kestrel 監聽所有 network interface。
       ASPNETCORE_URLS: "http://+:8080"
 
+      # 使用 Docker Image 內已經初始化的展示資料庫。
+      ConnectionStrings__DefaultConnection: "Data Source=/app/Data/razor-commerce.demo.db"
 
-      # 覆蓋 appsettings.json：
-      #
-      # ConnectionStrings:
-      #   DefaultConnection
-      #
-      # SQLite DB 改放在 volume 掛載位置。
-      ConnectionStrings__DefaultConnection: "Data Source=/app/Data/razor-commerce.db"
-
-
-      # 讓 Docker 第一次啟動空 volume 時
-      # 自動套用 EF Core migrations。
-      Database__AutoMigrate: "true"
-
-
-    # ========================================
-    # SQLite persistence
-    # ========================================
-
-    volumes:
-      # named volume
-      #       ↓
-      # container filesystem
-      - razor-commerce-data:/app/Data
-
-
-    # ========================================
-    # Restart policy
-    # ========================================
-
-    restart: unless-stopped
-
-
-# ==========================================
-# Named volumes
-# ==========================================
-
-volumes:
-  razor-commerce-data:
+      # 展示資料庫已經完成 Migration。
+      # Container 啟動時不需要再次執行。
+      Database__AutoMigrate: "false"

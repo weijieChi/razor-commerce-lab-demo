@@ -91,10 +91,23 @@ WORKDIR /app
 COPY --from=build /app/publish .
 
 
-# SQLite database 會放：
-#
-# /app/Data/razor-commerce.db
+# ==========================================
+# SQLite demo database
+# ==========================================
+
+# 建立 SQLite 資料庫目錄。
 RUN mkdir -p /app/Data
+
+
+# 複製已經完成 Migration 與 Seeding 的展示資料庫。
+#
+# Container 第一次啟動時就已經有商品資料，
+# 不需要重新執行 Seed API。
+#
+# Container 執行期間可以正常進行 CRUD，
+# 但不會修改原始 Docker Image 內的資料庫。
+COPY RazorCommerceLab/Data/razor-commerce.demo.db \
+  /app/Data/razor-commerce.demo.db
 
 
 # ASP.NET Core container 內使用 8080。

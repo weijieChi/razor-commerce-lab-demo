@@ -1,29 +1,17 @@
-﻿@*
-    @page
-    表示這個 .cshtml 是一個可以直接被 HTTP request 存取的 Razor Page。
-
-    因為檔案位置是：
-
-    Pages/Index.cshtml
-
-    所以它對應網站根路由：
-
-    GET /
-*@
-
-@page
+﻿@page
 @model IndexModel
 
-@{
-    // 這個值會交給 _Layout.cshtml：
-    //
-    // <title>@ViewData["Title"] - RazorCommerceLab</title>
-    //
-    // 最後 Browser title 會變成：
-    //
-    // 首頁 - RazorCommerceLab
+@inject Microsoft.Extensions.Configuration.IConfiguration Configuration
 
+@{
     ViewData["Title"] = "首頁";
+
+    // 透過設定檔判斷是否為公開展示環境。
+    // 本機開發時不需要顯示 Cloud Run 的說明。
+    var isDemo = string.Equals(
+        Configuration["Demo:Enabled"],
+        "true",
+        StringComparison.OrdinalIgnoreCase);
 }
 
 
@@ -33,19 +21,58 @@
 
 <section class="hero">
 
+    <p class="hero__eyebrow">
+        ASP.NET Core Portfolio Project
+    </p>
+
     <h1 class="hero__title">
         RazorCommerceLab
     </h1>
 
     <p class="hero__description">
-        使用 ASP.NET Core Razor Pages、Minimal API、
-        EF Core 與 SQLite 建立的電商學習專案。
+        基於 ASP.NET Core 建立的電子商務展示專案，
+        該專案採用無狀態展示，所有的資料修改會再 instance 重啟後消失，
+        包含商品搜尋、商品分類、分頁、購物車、
+        後台商品管理與 REST API。
     </p>
+
+
+    @* 使用的主要技術 *@
+
+    <div class="hero__tech-stack">
+
+        <span>.NET 10</span>
+        <span>Razor Pages</span>
+        <span>Minimal API</span>
+        <span>EF Core</span>
+        <span>SQLite</span>
+        <span>xUnit</span>
+        <span>Docker</span>
+
+    </div>
+
+
+    @* 主要功能入口 *@
 
     <div class="hero__actions">
 
         <a class="btn btn-primary" asp-page="/Products/Index">
-            瀏覽所有商品
+
+            瀏覽商品
+
+        </a>
+
+        <a class="btn btn-secondary" asp-page="/Admin/Index">
+
+            管理後台
+
+        </a>
+
+        <a class="btn btn-secondary" href="https://github.com/weijieChi/razor-commerce-lab-02" target="_blank"
+           rel="noopener noreferrer">
+
+            GitHub
+
         </a>
 
     </div>
@@ -54,7 +81,39 @@
 
 
 @* ==========================================
-   Featured products
+   Cloud Run Demo Notice
+   ========================================== *@
+
+@if (isDemo)
+{
+    <aside class="demo-notice" aria-labelledby="demo-notice-title">
+
+        <h2 id="demo-notice-title">
+            Demo 展示環境
+        </h2>
+
+        <p>
+            本網站部署於 Google Cloud Run，
+            使用預先初始化的 SQLite 資料庫。
+        </p>
+
+        <p>
+            歡迎自由操作商品新增、修改、刪除及購物車功能。
+            所有資料變更僅暫時保存在目前的容器中。
+        </p>
+
+        <p>
+            容器終止並重新建立後，
+            資料庫將恢復初始展示資料。
+            請勿輸入真實個人資料或敏感資訊。
+        </p>
+
+    </aside>
+}
+
+
+@* ==========================================
+   Featured Products
    ========================================== *@
 
 <section class="section">
@@ -62,15 +121,16 @@
     <header class="section-header">
 
         <div>
+
             <h2 class="section-title">
                 精選商品
             </h2>
 
             <p class="section-description">
-                查看本次精選商品。
+                探索目前的精選商品。
             </p>
-        </div>
 
+        </div>
 
         <a asp-page="/Products/Index">
             查看全部商品
@@ -79,12 +139,6 @@
     </header>
 
 
-    @*
-        如果資料庫還沒有 Seed，
-        不要整個頁面空白。
-
-        顯示一個明確 empty state。
-    *@
     @if (Model.FeaturedProducts.Count == 0)
     {
         <div class="empty-state">
@@ -93,20 +147,31 @@
                 目前沒有精選商品。
             </p>
 
-            <p>
-                請先執行商品 Seed API。
-            </p>
+            @if (isDemo)
+            {
+                <p>
+                    展示資料可能已被其他訪客修改，
+                    請瀏覽所有商品或前往管理後台。
+                </p>
+            }
+            else
+            {
+                <p>
+                    請確認資料庫已完成 Seeding，
+                    並包含精選商品。
+                </p>
+            }
+
+            <a class="btn btn-secondary" asp-page="/Products/Index">
+
+                瀏覽所有商品
+
+            </a>
 
         </div>
     }
     else
     {
-        /*
-            _ProductCard 是 Partial View。
-
-            首頁、商品列表、推薦商品
-            都可以重複使用同一份 HTML。
-        */
         <div class="product-grid">
 
             @foreach (var product in Model.FeaturedProducts)
